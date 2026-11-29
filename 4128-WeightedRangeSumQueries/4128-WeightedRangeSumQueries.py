@@ -1,17 +1,17 @@
-# Last updated: 11/29/2026, 11:54:34 AM
+# Last updated: 11/29/2026, 12:05:33 PM
 1class SegmentTree:
 2    def __init__(self, nums):
 3        n = len(nums)
 4        self.n = n
 5        self.nums = nums
 6        self.tree = [0] * (n * 4)
-7        self.prefix_tree = [0] * (n * 4)
+7        self.sum_tree = [0] * (n * 4)
 8        self.build(0, 0, n-1)
 9
 10    def build(self, index, l, r):
 11        if l == r:
 12            self.tree[index] = self.nums[l]
-13            self.prefix_tree[index] = self.nums[l]
+13            self.sum_tree[index] = self.nums[l]
 14            return
 15
 16        left = index * 2 + 1
@@ -22,14 +22,14 @@
 21        self.build(left, l, mid)
 22        self.build(right, mid + 1, r)
 23
-24        self.tree[index] = self.tree[left] + self.tree[right] + self.prefix_tree[right] * (mid - l + 1)
-25        self.prefix_tree[index] = self.prefix_tree[left] + self.prefix_tree[right]
+24        self.tree[index] = self.tree[left] + self.tree[right] + self.sum_tree[right] * (mid - l + 1)
+25        self.sum_tree[index] = self.sum_tree[left] + self.sum_tree[right]
 26
 27    def query(self, index, l, r, left, right):
 28        if l > right or r < left: return 0
 29        
 30        if l >= left and r <= right: 
-31            return self.tree[index] + self.prefix_tree[index] * (l - left)
+31            return self.tree[index] + self.sum_tree[index] * (l - left)
 32
 33        mid = (l + r) // 2
 34        return self.query(index * 2 + 1, l, mid, left, right) + self.query(index * 2 + 2, mid + 1, r, left, right)
@@ -37,7 +37,7 @@
 36    def update(self, index, l, r, update_index, value):
 37        if l == r:
 38            self.tree[index] = value
-39            self.prefix_tree[index] = value
+39            self.sum_tree[index] = value
 40            return
 41
 42        mid = (l + r) // 2
@@ -49,8 +49,8 @@
 48        else:
 49            self.update(right, mid + 1, r, update_index, value)
 50
-51        self.prefix_tree[index] = self.prefix_tree[left] + self.prefix_tree[right]
-52        self.tree[index] = self.tree[left] + self.tree[right] + self.prefix_tree[right] * (mid - l + 1)
+51        self.sum_tree[index] = self.sum_tree[left] + self.sum_tree[right]
+52        self.tree[index] = self.tree[left] + self.tree[right] + self.sum_tree[right] * (mid - l + 1)
 53        return self.tree[index]
 54
 55class Solution:
@@ -66,3 +66,4 @@
 65                ans.append(segTree.query(0, 0, n-1, b, c))
 66
 67        return ans
+68
