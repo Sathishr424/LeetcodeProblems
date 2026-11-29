@@ -1,4 +1,4 @@
-# Last updated: 11/29/2026, 10:41:46 AM
+# Last updated: 11/29/2026, 10:52:58 AM
 1class SegmentTree:
 2    def __init__(self, nums):
 3        n = len(nums)
