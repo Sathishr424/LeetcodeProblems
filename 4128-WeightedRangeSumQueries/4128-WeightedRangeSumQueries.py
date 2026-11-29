@@ -1,4 +1,4 @@
-# Last updated: 11/29/2026, 12:05:33 PM
+# Last updated: 11/29/2026, 12:08:42 PM
 1class SegmentTree:
 2    def __init__(self, nums):
 3        n = len(nums)
@@ -51,19 +51,18 @@
 50
 51        self.sum_tree[index] = self.sum_tree[left] + self.sum_tree[right]
 52        self.tree[index] = self.tree[left] + self.tree[right] + self.sum_tree[right] * (mid - l + 1)
-53        return self.tree[index]
-54
-55class Solution:
-56    def rangeWeightedSum(self, nums: list[int], queries: list[list[int]]) -> list[int]:
-57        n = len(nums)
-58        segTree = SegmentTree(nums)
-59        ans = []
-60
-61        for a, b, c in queries:
-62            if a == 1:
-63                segTree.update(0, 0, n-1, b, c)
-64            else:
-65                ans.append(segTree.query(0, 0, n-1, b, c))
-66
-67        return ans
-68
+53
+54class Solution:
+55    def rangeWeightedSum(self, nums: list[int], queries: list[list[int]]) -> list[int]:
+56        n = len(nums)
+57        segTree = SegmentTree(nums)
+58        ans = []
+59
+60        for a, b, c in queries:
+61            if a == 1:
+62                segTree.update(0, 0, n-1, b, c)
+63            else:
+64                ans.append(segTree.query(0, 0, n-1, b, c))
+65
+66        return ans
+67
