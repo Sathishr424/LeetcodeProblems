@@ -1,4 +1,4 @@
-# Last updated: 12/3/2026, 2:22:23 PM
+# Last updated: 12/4/2026, 1:33:55 AM
 1class Solution:
 2    def set_up(self, n, m, groups, predecessors) : 
 3        self.n = n 
