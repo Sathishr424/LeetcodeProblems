@@ -1,26 +1,24 @@
-# Last updated: 12/11/2026, 3:38:15 PM
+# Last updated: 12/11/2026, 3:38:25 PM
 1class Solution:
 2    def canMakeSubsequence(self, s: str, t: str) -> bool:
-3        m = len(s)
-4        n = len(t)
-5        if n < m: return False
+3        n = len(s)
+4        m = len(t)
+5        if n > m: return False
 6
-7        index = 0
-8        found = [0] * n
-9        matched = [-1] * n
-10        for i in range(n):
-11            if index < m and s[index] == t[i]:
-12                matched[i] = index
-13                index += 1
-14            found[i] = index
-15
-16        if index == m: return True
-17
-18        index = m-1
-19        for i in range(n-1, -1, -1):
-20            if t[i] == s[index]:
+7        prefix = [-1] * m
+8        index = 0
+9        for i in range(m):
+10            if s[index] == t[i]:
+11                prefix[i] = index
+12                index += 1
+13                if index == n: return True
+14            else:
+15                prefix[i] = index
+16                
+17        index = n-1
+18        for i in range(m-1, -1, -1):
+19            if prefix[i] == index: return True
+20            if s[index] == t[i]:
 21                index -= 1
-22            elif found[i] == index and matched[i] == -1:
-23                return True
-24
-25        return False
+22
+23        return False
