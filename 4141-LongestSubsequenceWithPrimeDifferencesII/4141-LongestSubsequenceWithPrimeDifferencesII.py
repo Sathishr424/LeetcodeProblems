@@ -1,4 +1,4 @@
-# Last updated: 12/13/2026, 10:05:57 AM
+# Last updated: 12/13/2026, 10:14:16 AM
 1@cache
 2def is_prime(n: int) -> bool:
 3    if n < 2:
