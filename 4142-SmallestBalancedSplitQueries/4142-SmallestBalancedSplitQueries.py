@@ -1,4 +1,4 @@
-# Last updated: 12/13/2026, 10:11:06 AM
+# Last updated: 12/13/2026, 10:14:24 AM
 1class Solution:
 2    def balancedSplits(self, s: str, queries: list[str]) -> list[int]:
 3        n = len(s)
