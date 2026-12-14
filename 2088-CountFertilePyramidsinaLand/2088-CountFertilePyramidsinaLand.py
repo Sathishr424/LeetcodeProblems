@@ -1,4 +1,4 @@
-# Last updated: 12/14/2026, 9:45:20 PM
+# Last updated: 12/14/2026, 9:46:30 PM
 1class Solution:
 2    def countPyramids(self, grid: list[list[int]]) -> int:
 3        m = len(grid)
@@ -27,27 +27,21 @@
 26        for j in range(n):
 27            row = 0
 28            for i in range(m):
-29                width = row * 2 + 1
-30                need = width // 2 + 1
-31
-32                if prefix[i][j] >= need and suffix[i][j] >= need:
-33                    ans += row
-34                    row += 1
-35                else:
-36                    row = min(prefix[i][j], suffix[i][j])
-37                    ans += max(0, row - 1)
-38
-39        for j in range(n):
-40            row = 0
-41            for i in range(m-1, -1, -1):
-42                width = row * 2 + 1
-43                need = width // 2 + 1
-44
-45                if prefix[i][j] >= need and suffix[i][j] >= need:
-46                    ans += row
-47                    row += 1
-48                else:
-49                    row = min(prefix[i][j], suffix[i][j])
-50                    ans += max(0, row - 1)
-51
-52        return ans
+29                if prefix[i][j] > row and suffix[i][j] > row:
+30                    ans += row
+31                    row += 1
+32                else:
+33                    row = min(prefix[i][j], suffix[i][j])
+34                    ans += max(0, row - 1)
+35
+36        for j in range(n):
+37            row = 0
+38            for i in range(m-1, -1, -1):
+39                if prefix[i][j] > row and suffix[i][j] > row:
+40                    ans += row
+41                    row += 1
+42                else:
+43                    row = min(prefix[i][j], suffix[i][j])
+44                    ans += max(0, row - 1)
+45
+46        return ans
