@@ -1,4 +1,4 @@
-# Last updated: 12/14/2026, 9:36:23 PM
+# Last updated: 12/14/2026, 9:45:20 PM
 1class Solution:
 2    def countPyramids(self, grid: list[list[int]]) -> int:
 3        m = len(grid)
@@ -24,25 +24,30 @@
 23                suffix[i][j] = right
 24
 25        ans = 0
-26        def calcualte(add, start, condition):
-27            nonlocal ans
-28            for j in range(n):
-29                row = 0
-30                i = start
-31                while condition(i):
-32                    width = row * 2 + 1
-33                    need = width // 2 + 1
-34
-35                    if prefix[i][j] >= need and suffix[i][j] >= need:
-36                        row += 1
-37                    else:
-38                        ans += row * (row - 1) // 2
-39                        row = min(prefix[i][j], suffix[i][j])
-40                        substract = max(0, row - 1) * max(0, row - 2) // 2
-41                        ans -= substract
-42                    i += add
-43                ans += row * (row - 1) // 2
+26        for j in range(n):
+27            row = 0
+28            for i in range(m):
+29                width = row * 2 + 1
+30                need = width // 2 + 1
+31
+32                if prefix[i][j] >= need and suffix[i][j] >= need:
+33                    ans += row
+34                    row += 1
+35                else:
+36                    row = min(prefix[i][j], suffix[i][j])
+37                    ans += max(0, row - 1)
+38
+39        for j in range(n):
+40            row = 0
+41            for i in range(m-1, -1, -1):
+42                width = row * 2 + 1
+43                need = width // 2 + 1
 44
-45        calcualte(1, 0, lambda i: i < m)
-46        calcualte(-1, m-1, lambda i: i >= 0)
-47        return ans
+45                if prefix[i][j] >= need and suffix[i][j] >= need:
+46                    ans += row
+47                    row += 1
+48                else:
+49                    row = min(prefix[i][j], suffix[i][j])
+50                    ans += max(0, row - 1)
+51
+52        return ans
