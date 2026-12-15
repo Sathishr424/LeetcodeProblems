@@ -1,4 +1,4 @@
-# Last updated: 12/15/2026, 1:37:54 PM
+# Last updated: 12/15/2026, 1:56:28 PM
 1class Solution:
 2    def findFarmland(self, land: list[list[int]]) -> list[list[int]]:
 3        m = len(land)
@@ -55,9 +55,7 @@
 54            p = find(i)
 55            if p in added: continue
 56            added.add(p)
-57            top = top_left[p]
-58            bottom = bottom_right[p]
+57
+58            ret.append(getRowColumnFromPos(top_left[p]) + getRowColumnFromPos(bottom_right[p]))
 59
-60            ret.append(getRowColumnFromPos(top) + getRowColumnFromPos(bottom))
-61
-62        return ret
+60        return ret
